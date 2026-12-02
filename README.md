@@ -1,12 +1,8 @@
 1. Tên đề tài
-Xây dựng hệ thống phân tích và dự báo các hiện tượng chuyển động hành tinh ứng dụng Big Data và học máy
+Ứng dụng Graph Neural Network trên đồ thị tri thức y sinh để dự đoán liên kết thuốc – bệnh
 2. Mô tả đề tài
-Mục tiêu của đề tài là xây dựng hệ thống Big Data kết hợp học máy để phân tích chuyển động hành tinh, phát hiện và dự báo các sự kiện thiên văn như giao hội, nghịch hành và chuyển cung hoàng đạo.
+Đề tài xây dựng mô hình Graph Neural Network để khai thác đồ thị tri thức y sinh và dự đoán các liên kết thuốc – bệnh tiềm năng. Dữ liệu dự kiến sử dụng là PrimeKG, trong đó các thực thể như thuốc, bệnh và gen được biểu diễn thành các nút; những mối quan hệ giữa chúng được biểu diễn thành các cạnh.
 
-Dữ liệu sử dụng là JPL Ephemerides của NASA thông qua thư viện Skyfield, dự kiến gồm khoảng 8,77 triệu bản ghi vị trí thiên thể theo giờ trong giai đoạn 2000–2099.
+Mô hình Relational Graph Convolutional Network (R-GCN) được sử dụng để học đặc trưng của các thực thể từ nhiều loại quan hệ. Kết hợp với kỹ thuật Negative Sampling, mô hình sẽ học cách phân biệt các liên kết có trong dữ liệu với những liên kết giả định, sau đó dự đoán các cạnh thuốc – bệnh còn thiếu.
 
-Quy trình xử lý sử dụng Python, Apache Spark, PySpark, Spark SQL và định dạng Parquet. Các mô hình học máy dự kiến gồm Logistic Regression, Random Forest và Gradient-Boosted Trees.
-
-Đề tài đánh giá thời gian xử lý, thông lượng và hiệu quả lưu trữ giữa Pandas và PySpark. Hiệu quả mô hình được đo bằng Precision, Recall, F1-score và PR-AUC; kết quả dự báo được đối chiếu với các sự kiện thiên văn thực tế.
-
-Sản phẩm dự kiến là pipeline xử lý dữ liệu lớn được đóng gói bằng Docker, tích hợp mô hình học máy và dashboard Streamlit để trực quan hóa chuyển động hành tinh, thống kê sự kiện lịch sử và trình bày dự báo cho các sự kiện sắp tới.
+Kết quả được đánh giá bằng AUROC và AUPRC, đồng thời trình bày danh sách các liên kết thuốc – bệnh có điểm dự đoán cao cùng một số đường liên kết trung gian, chẳng hạn Thuốc → Gen → Bệnh, để giải thích kết quả. Các dự đoán chỉ mang ý nghĩa tham khảo trong nghiên cứu dữ liệu, không thay thế cho đánh giá hoặc khuyến nghị y khoa.
